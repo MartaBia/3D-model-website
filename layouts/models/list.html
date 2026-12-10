@@ -11,7 +11,7 @@
 
   <ul class="model-grid">
     {{ range .Pages }}
-      <li>
+      <li class="list-element">
         <a href="{{ .RelPermalink }}" class="model-card">
           <div class="model-card__thumb">
           {{ with .Resources.GetMatch .Params.thumbnail }}
