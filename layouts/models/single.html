@@ -22,7 +22,13 @@
   {{ $model := .Resources.GetMatch .Params.model }}
   {{ $material := .Resources.GetMatch .Params.material }}
   <!-- Consider adding an else for when model or material are not correctly uploaded -->
-  {{ if and $model $material }}
-    <div class="model-canvas" id="viewer" data-model-url="{{ $model.RelPermalink }}" data-material-url="{{ $material.RelPermalink }}"></div>
+  {{ with and $model $material }}
+    <div id="viewer-wrapper">
+      <div class="model-canvas" id="viewer" data-model-url="{{ $model.RelPermalink }}" data-material-url="{{ $material.RelPermalink }}"></div>
+      <div id="viewer-loading">
+        <div class="spinner"></div>
+        <p>Loading 3D model…</p>
+      </div>
+    </div>
   {{ end }}
 {{ end }}
