@@ -31,6 +31,8 @@ if (container) {
   dirLight.position.set(3, 5, 2);
   scene.add(dirLight);
 
+  const loadingEl = document.getElementById('viewer-loading');
+
   const mtlLoader = new MTLLoader();
   mtlLoader.load(
     materialUrl,
@@ -59,6 +61,8 @@ if (container) {
 
           controls.target.set(0, 0, 0);
           controls.update();
+
+          if (loadingEl) loadingEl.classList.add('is-hidden');
         },
         undefined,
         (error) => console.error('Error loading model:', error)
